@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangam Mahara — Portfolio & Biography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg-deep:#04080f;--bg-card:#080f1e;--bg-surface:#0b1726;
+  --cyan:#00d4ff;--cyan-dim:#0099cc;--blue:#4a9eff;--blue-dim:#2563eb;
+  --purple:#8b5cf6;--purple-dim:#6d28d9;
+  --text-primary:#e8f4ff;--text-secondary:#7ca4c8;--text-muted:#3d5c7a;
+  --border:rgba(0,212,255,.1);--border-h:rgba(0,212,255,.28);
+  --glow-c:0 0 40px rgba(0,212,255,.18);--glow-p:0 0 40px rgba(139,92,246,.25);
+  --r:16px;--rs:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg-deep);color:var(--text-primary);min-height:100vh;overflow-x:hidden}
+
+/* BG */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.13;animation:orbf 22s ease-in-out infinite}
+.o1{width:700px;height:700px;background:var(--purple);top:-250px;right:-150px}
+.o2{width:550px;height:550px;background:var(--cyan);bottom:-200px;left:-100px;animation-delay:-8s}
+.o3{width:450px;height:450px;background:var(--blue);top:45%;left:35%;animation-delay:-16s;opacity:.08}
+@keyframes orbf{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-40px) scale(1.06)}66%{transform:translate(-30px,50px) scale(.94)}}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:55px 55px;pointer-events:none}
+
+/* PROGRESS */
+#progress-bar{position:fixed;top:64px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));transform-origin:left;transform:scaleX(0);z-index:999;transition:transform .1s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(4,8,15,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);height:64px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;color:var(--cyan);text-decoration:none}
+.nav-logo span{color:var(--text-muted)}
+.nav-links{display:flex;gap:.15rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 13px;border-radius:8px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan);background:rgba(0,212,255,.07)}
+#adminNavBtn{background:rgba(139,92,246,.14)!important;border:1px solid rgba(139,92,246,.28)!important;color:var(--purple)!important}
+#adminNavBtn:hover{background:rgba(139,92,246,.24)!important;box-shadow:0 0 18px rgba(139,92,246,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--cyan);border-radius:2px;transition:all .3s}
+
+/* SECTIONS */
+section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:5rem 2rem}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:88px;font-weight:900;color:rgba(0,212,255,.03);position:absolute;top:1.5rem;right:1.5rem;line-height:1;pointer-events:none;user-select:none}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem}
+.sec-title{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;color:var(--text-primary)}
+.sec-title span{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-line{width:56px;height:3px;background:linear-gradient(90deg,var(--cyan),transparent);margin-top:.85rem;border-radius:2px}
+.sec-header{margin-bottom:2.75rem}
+
+/* CARD */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;transition:all .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--border-h);transform:translateY(-4px);box-shadow:var(--glow-c)}
+.card:hover::before{opacity:1}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;max-width:1100px;position:relative}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.14em;margin-bottom:1.4rem;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--cyan)}
+.hero-name{font-size:clamp(50px,8vw,94px);font-weight:900;line-height:.92;letter-spacing:-3px;margin-bottom:1.4rem}
+.hero-name .l1{display:block;color:var(--text-primary)}
+.hero-name .l2{display:block;background:linear-gradient(130deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:17px;color:var(--text-secondary);max-width:540px;line-height:1.75;margin-bottom:2.75rem;font-weight:300}
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:2.75rem}
+.h-stat-num{font-size:34px;font-weight:800;color:var(--cyan);font-family:'JetBrains Mono',monospace;line-height:1}
+.h-stat-lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#03080f;border:none;padding:13px 30px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;font-family:'Outfit',sans-serif}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,255,.38)}
+.btn-g{background:transparent;color:var(--text-primary);border:1px solid var(--border-h);padding:13px 30px;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;font-family:'Outfit',sans-serif}
+.btn-g:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.05)}
+
+/* PROFILE RING */
+.hero-right{position:absolute;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.profile-ring{position:relative;width:280px;height:280px}
+.profile-ring::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--cyan),var(--purple),var(--blue),var(--cyan));animation:spin 4s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile-ring::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--bg-deep);z-index:1}
+.profile-inner{position:absolute;inset:8px;border-radius:50%;z-index:2;background:linear-gradient(135deg,var(--bg-surface),var(--bg-card));display:flex;align-items:center;justify-content:center;font-size:68px;font-weight:900;color:var(--cyan);letter-spacing:-4px;overflow:hidden}
+.profile-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.about-text{font-size:15.5px;line-height:1.9;color:var(--text-secondary);font-weight:300}
+.about-text strong{color:var(--cyan);font-weight:500}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1.25rem}
+.info-lbl{font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;font-family:'JetBrains Mono',monospace}
+.info-val{font-size:13.5px;color:var(--text-primary);font-weight:500;margin-top:2px}
+.info-val a{color:var(--cyan);text-decoration:none}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2.2rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--purple),transparent);border-radius:2px}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:all .55s}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-dot{position:absolute;left:-2.2rem;width:14px;height:14px;border-radius:50%;background:var(--cyan);border:3px solid var(--bg-deep);transform:translateX(-6px);margin-top:4px;box-shadow:0 0 14px var(--cyan)}
+.tl-dot.p{background:var(--purple);box-shadow:0 0 14px var(--purple)}
+.tl-year{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cyan);letter-spacing:.05em;margin-bottom:3px}
+.tl-title{font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.tl-sub{font-size:12.5px;color:var(--text-muted);margin-bottom:7px}
+.tl-body{font-size:14px;color:var(--text-secondary);line-height:1.7}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.sk-title{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.sk-title i{color:var(--cyan);font-size:15px}
+.sk-item{margin-bottom:.95rem}
+.sk-hd{display:flex;justify-content:space-between;margin-bottom:5px}
+.sk-name{font-size:14px;font-weight:500}
+.sk-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan)}
+.sk-bg{height:3px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.sk-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width 1.6s cubic-bezier(.4,0,.2,1);width:0}
+.sk-fill.pu{background:linear-gradient(90deg,var(--purple),var(--blue))}
+.tech-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:.85rem}
+.tech-pill{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:4px 11px;border-radius:20px;border:1px solid var(--border);color:var(--text-secondary);background:rgba(255,255,255,.02);transition:all .2s;cursor:default}
+.tech-pill:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.07)}
+
+/* ATHLETICS */
+.ath-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.ath-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rs);padding:1.5rem 1rem;text-align:center;transition:all .3s;cursor:default}
+.ath-card:hover{border-color:var(--border-h);box-shadow:var(--glow-c);transform:translateY(-4px)}
+.ath-icon{font-size:30px;margin-bottom:.85rem;display:block}
+.ath-name{font-size:15px;font-weight:600;color:var(--text-primary)}
+.ath-tag{font-size:11.5px;color:var(--text-muted);margin-top:3px}
+.hobby-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.hobby{display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:30px;border:1px solid var(--border);font-size:13.5px;font-weight:500;color:var(--text-secondary);background:rgba(255,255,255,.02);transition:all .25s;cursor:default}
+.hobby:hover{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,.07);transform:scale(1.04)}
+
+/* ALBUM */
+.album-tabs{display:flex;gap:7px;margin-bottom:1.75rem;flex-wrap:wrap}
+.alb-tab{padding:7px 20px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif}
+.alb-tab.active,.alb-tab:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.07)}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.alb-item{aspect-ratio:1;border-radius:var(--rs);overflow:hidden;border:1px solid var(--border);position:relative;background:var(--bg-card);cursor:pointer;transition:all .3s}
+.alb-item:hover{transform:scale(1.04);box-shadow:var(--glow-c);border-color:var(--border-h)}
+.alb-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.alb-item:hover img{transform:scale(1.08)}
+.alb-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,15,.82) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:.85rem}
+.alb-item:hover .alb-overlay{opacity:1}
+.alb-cap{font-size:12px;color:var(--text-primary);font-weight:500}
+.alb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--text-muted);font-size:12.5px;font-style:italic;min-height:200px;border:1px dashed var(--border);border-radius:var(--rs)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-card{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rs);text-decoration:none;transition:all .3s}
+.contact-card:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:var(--glow-c)}
+.c-icon{width:42px;height:42px;border-radius:10px;background:rgba(0,212,255,.09);border:1px solid rgba(0,212,255,.18);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--cyan);flex-shrink:0}
+.c-lbl{font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+.c-val{font-size:13.5px;font-weight:500;color:var(--text-primary)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text-muted);font-size:13px}
+footer span{color:var(--cyan)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:all .6s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ LOGIN MODAL ═══ */
+.overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(4,8,15,.96);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--bg-card);border:1px solid rgba(139,92,246,.3);border-radius:22px;width:100%;max-width:420px;padding:2.25rem;box-shadow:var(--glow-p);position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:var(--text-muted);font-size:19px;cursor:pointer;padding:4px;transition:color .2s;line-height:1}
+.modal-close:hover{color:var(--text-primary)}
+.modal-icon{width:52px;height:52px;border-radius:14px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--purple);margin-bottom:1.25rem}
+.modal h2{font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:.35rem}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.75rem;line-height:1.55}
+.f-lbl{display:block;font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.f-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text-primary);font-size:14px;font-family:'Outfit',sans-serif;outline:none;transition:border-color .2s;margin-bottom:1.1rem}
+.f-input:focus{border-color:var(--purple)}
+.f-input.err{border-color:#f87171;animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.err-msg{font-size:12px;color:#f87171;margin-bottom:1rem;display:none}
+.err-msg.show{display:block}
+.modal-btn{width:100%;background:linear-gradient(135deg,var(--purple),var(--blue-dim));border:none;border-radius:11px;padding:12px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.modal-btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(139,92,246,.42)}
+
+/* ═══ ADMIN PANEL ═══ */
+#adminPanel{position:fixed;top:64px;right:0;bottom:0;width:0;z-index:800;background:var(--bg-surface);border-left:1px solid rgba(139,92,246,.2);overflow:hidden;transition:width .4s cubic-bezier(.4,0,.2,1)}
+#adminPanel.open{width:360px;overflow-y:auto}
+.adm-inner{padding:1.75rem;min-width:360px}
+.adm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.adm-title{font-size:15px;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:8px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.2);color:var(--cyan)}
+.adm-close{background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;transition:color .2s;padding:2px}
+.adm-close:hover{color:var(--text-primary)}
+.adm-sec{margin-bottom:2rem}
+.adm-sec-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.85rem;font-family:'JetBrains Mono',monospace}
+.adm-field{margin-bottom:.9rem}
+.adm-lbl{font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;display:block}
+.adm-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--text-primary);font-size:13px;font-family:'Outfit',sans-serif;outline:none;resize:vertical;transition:border-color .2s;min-height:36px}
+.adm-inp:focus{border-color:var(--purple)}
+.adm-btn{width:100%;background:linear-gradient(135deg,var(--purple-dim),var(--blue-dim));border:none;border-radius:9px;padding:10px;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;margin-top:.3rem;display:flex;align-items:center;justify-content:center;gap:7px}
+.adm-btn:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(139,92,246,.38)}
+.adm-btn.red{background:linear-gradient(135deg,#991b1b,#7f1d1d)}
+.adm-btn.red:hover{box-shadow:0 5px 18px rgba(239,68,68,.28)}
+.upload-zone{border:1.5px dashed var(--border);border-radius:10px;padding:1.4rem;text-align:center;color:var(--text-muted);font-size:12.5px;cursor:pointer;transition:all .2s;display:block}
+.upload-zone:hover{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,.05)}
+.upload-zone i{font-size:22px;display:block;margin-bottom:7px}
+.adm-sep{height:1px;background:var(--border);margin:1.5rem 0}
+
+/* EDIT HINT */
+.edit-hint{position:fixed;bottom:2rem;right:2rem;z-index:850;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--purple);display:none;align-items:center;gap:8px}
+.edit-hint.show{display:flex}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:var(--bg-surface);border:1px solid var(--cyan);border-radius:10px;padding:11px 22px;font-size:13.5px;color:var(--cyan);box-shadow:var(--glow-c);opacity:0;transition:all .35s;white-space:nowrap;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,8,15,.97);align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+#lightbox.open{display:flex}
+#lightbox img{max-width:90vw;max-height:82vh;border-radius:var(--r);border:1px solid var(--border);object-fit:contain}
+#lb-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;padding:6px 11px;border-radius:8px;transition:all .2s;line-height:1}
+#lb-close:hover{color:var(--text-primary);border-color:var(--border-h)}
+#lb-cap{font-size:13.5px;color:var(--text-secondary);text-align:center}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-deep)}
+::-webkit-scrollbar-thumb{background:var(--border-h);border-radius:3px}
+
+/* CONTENT EDITABLE */
+[contenteditable="true"]{outline:1.5px dashed rgba(139,92,246,.5)!important;border-radius:4px;cursor:text!important}
+[contenteditable="true"]:focus{outline:1.5px solid var(--purple)!important;background:rgba(139,92,246,.05)!important}
+
+/* RESPONSIVE */
+@media(max-width:900px){.hero-right{display:none}}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.mob{display:flex;flex-direction:column;position:fixed;inset:64px 0 0 0;background:rgba(4,8,15,.98);padding:2rem;z-index:999;gap:.4rem}
+  #hero{align-items:center;text-align:center}
+  .hero-eyebrow{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-ctas{justify-content:center}
+  .about-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}
+  .skills-grid .card:last-child{grid-column:1}
+  section{padding:3rem 1.1rem}
+  .info-grid{grid-template-columns:1fr}
+  #adminPanel.open{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div id="progress-bar"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#hero" class="nav-logo">Sangam<span>Mahara</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#athletics">Athletics</a></li>
+    <li><a href="#album">Album</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" id="adminNavBtn" onclick="openLoginModal(event)"><i class="fa-solid fa-pen-to-square" style="font-size:11px;margin-right:3px"></i>Edit</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div>
+    <div class="hero-eyebrow">PORTFOLIO · BIOGRAPHY · 2007–PRESENT</div>
+    <h1 class="hero-name"><span class="l1">Sangam</span><span class="l2">Mahara</span></h1>
+    <p class="hero-desc" id="heroDesc">Student. Artist. Developer. Athlete.<br>A multi-talented individual from Nepal balancing science, code, and creativity.</p>
+    <div class="hero-stats">
+      <div><div class="h-stat-num">19</div><div class="h-stat-lbl">Age</div></div>
+      <div><div class="h-stat-num">G12</div><div class="h-stat-lbl">Grade</div></div>
+      <div><div class="h-stat-num">6'0"</div><div class="h-stat-lbl">Height</div></div>
+      <div><div class="h-stat-num">2+</div><div class="h-stat-lbl">Languages</div></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#about" class="btn-p"><i class="fa-solid fa-user"></i>About Me</a>
+      <a href="#album" class="btn-g"><i class="fa-regular fa-images"></i>View Album</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-ring">
+      <div class="profile-inner" id="profileWrap">
+        <span id="profileInitials">KV</span>
+        <img id="profileImg" src="" alt="Sangam">
+      </div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-muted)">Born Jan 23, 2007</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Dhankuta → Morang, Nepal</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="sec-num">02</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Who I Am</div>
+    <h2 class="sec-title">About <span>Sangam</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="card reveal">
+      <p class="about-text" id="aboutText">Sangam is a <strong>multi-talented student and artist</strong> currently residing in Dulari, Morang, Sundarharaincha-06, Nepal. Born on <strong>January 23, 2007</strong> in Jitpur, Dhankuta, he has grown into a driven individual who seamlessly balances rigorous academic pursuits with deep passions for the creative arts and technology.<br><br>He is the <strong>only son of Muna Mahara</strong>, and his journey from Dhankuta to Morang has been shaped by curiosity, discipline, and an unrelenting drive to excel in everything he undertakes.</p>
+    </div>
+    <div class="card reveal" style="transition-delay:.1s">
+      <div class="info-grid">
+        <div><div class="info-lbl">Full Name</div><div class="info-val">Sangam Mahara</div></div>
+        <div><div class="info-lbl">Date of Birth</div><div class="info-val">January 23, 2007</div></div>
+        <div><div class="info-lbl">Age</div><div class="info-val">19 Years</div></div>
+        <div><div class="info-lbl">Height</div><div class="info-val">6 ft / 182 cm</div></div>
+        <div><div class="info-lbl">Weight</div><div class="info-val">65–70 kg</div></div>
+        <div><div class="info-lbl">Origin</div><div class="info-val">Jitpur, Dhankuta</div></div>
+        <div><div class="info-lbl">Residence</div><div class="info-val">Dulari, Morang</div></div>
+        <div><div class="info-lbl">Mother</div><div class="info-val"><a href="https://www.facebook.com/muna.karki.kalu" target="_blank">Muna Mahara</a></div></div>
+        <div><div class="info-lbl">Instagram</div><div class="info-val"><a href="https://instagram.com/kushal_vrst" target="_blank">@kushal_vrst</a></div></div>
+        <div><div class="info-lbl">Stream</div><div class="info-val">Science + CS</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card reveal">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:1rem">
+      <i class="fa-solid fa-crown" style="color:var(--cyan);font-size:16px"></i>
+      <span class="sec-eyebrow" style="margin:0">Leadership</span>
+    </div>
+    <p class="about-text" id="leadershipText">As the <strong>Head of Sangam's Group</strong>, Sangam has demonstrated exceptional leadership by managing collaborative academic projects — from technical presentations to C Programming assignments — earning recognition for both his intellect and his ability to inspire those around him.</p>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education">
+  <div class="sec-num">03</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Academic Path</div>
+    <h2 class="sec-title">Education & <span>Timeline</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="timeline" id="tlWrap">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2007</div>
+      <div class="tl-title">Born in Jitpur, Dhankuta</div>
+      <div class="tl-sub">Mahalaxmi-07, Dhankuta, Nepal</div>
+      <div class="tl-body">The beginning of a remarkable journey. Born on January 23, 2007 to Muna Mahara in the scenic hills of Dhankuta district, Nepal.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2017 – 2023</div>
+      <div class="tl-title">Purwanchal Academy</div>
+      <div class="tl-sub">Grade School → 10th · Sciences Foundation</div>
+      <div class="tl-body" id="purwanchalDesc">Completed foundational schooling at Purwanchal Academy, building a strong base in the sciences and establishing early academic excellence.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot p"></div>
+      <div class="tl-year">2023 – PRESENT</div>
+      <div class="tl-title">Edutek College</div>
+      <div class="tl-sub">Grade 11–12 · Science Stream + Computer Science</div>
+      <div class="tl-body" id="edutekDesc">Currently pursuing +2 level education in Science with Computer Science at Edutek College, deepening knowledge in theoretical and practical domains while leading Sangam's Group.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot p"></div>
+      <div class="tl-year">LATE 2025</div>
+      <div class="tl-title">Personal Portfolio Website Launched</div>
+      <div class="tl-sub">Firebase + HTML · Personal Project</div>
+      <div class="tl-body">Successfully developed and launched a personal profile website using Firebase and HTML, merging aesthetic design with functional code in his signature dark high-contrast style.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="sec-num">04</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Expertise</div>
+    <h2 class="sec-title">Skills & <span>Abilities</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="card reveal">
+      <div class="sk-title"><i class="fa-solid fa-code"></i>Programming</div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Python</span><span class="sk-pct">40%</span></div><div class="sk-bg"><div class="sk-fill" data-w="40"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">C++</span><span class="sk-pct">55%</span></div><div class="sk-bg"><div class="sk-fill" data-w="55"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">HTML / CSS</span><span class="sk-pct">70%</span></div><div class="sk-bg"><div class="sk-fill" data-w="70"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Firebase</span><span class="sk-pct">65%</span></div><div class="sk-bg"><div class="sk-fill" data-w="65"></div></div></div>
+    </div>
+    <div class="card reveal" style="transition-delay:.1s">
+      <div class="sk-title"><i class="fa-solid fa-palette"></i>Artistic Skills</div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Pencil Portraiture</span><span class="sk-pct">85%</span></div><div class="sk-bg"><div class="sk-fill pu" data-w="85"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Digital Enhancement</span><span class="sk-pct">78%</span></div><div class="sk-bg"><div class="sk-fill pu" data-w="78"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Composition & Detail</span><span class="sk-pct">85%</span></div><div class="sk-bg"><div class="sk-fill pu" data-w="85"></div></div></div>
+      <div class="sk-item"><div class="sk-hd"><span class="sk-name">Chess Strategy</span><span class="sk-pct">72%</span></div><div class="sk-bg"><div class="sk-fill pu" data-w="72"></div></div></div>
+    </div>
+    <div class="card reveal" style="grid-column:1/-1;transition-delay:.2s">
+      <div class="sk-title"><i class="fa-solid fa-layer-group"></i>Technologies & Tools</div>
+      <div class="tech-pills">
+        <span class="tech-pill">Python</span><span class="tech-pill">C++</span><span class="tech-pill">C</span>
+        <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">Firebase</span>
+        <span class="tech-pill">Git</span><span class="tech-pill">Pencil Sketching</span>
+        <span class="tech-pill">Digital Tools</span><span class="tech-pill">Track & Field</span><span class="tech-pill">Chess</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ATHLETICS ═══ -->
+<section id="athletics">
+  <div class="sec-num">05</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Sports & Performance</div>
+    <h2 class="sec-title">Athletic <span>Journey</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <p class="about-text reveal" id="athleticsDesc" style="margin-bottom:2rem;max-width:680px">A versatile and competitive athlete, Sangam participates in multiple track and field disciplines, combining explosive speed with technical precision across sprints and jumping events.</p>
+  <div class="ath-grid reveal">
+    <div class="ath-card"><span class="ath-icon">⚡</span><div class="ath-name">Sprint</div><div class="ath-tag">Short-distance running</div></div>
+    <div class="ath-card"><span class="ath-icon">🔼</span><div class="ath-name">High Jump</div><div class="ath-tag">Vertical leap events</div></div>
+    <div class="ath-card"><span class="ath-icon">💨</span><div class="ath-name">Long Jump</div><div class="ath-tag">Horizontal distance events</div></div>
+    <div class="ath-card"><span class="ath-icon">🎯</span><div class="ath-name">Triple Jump</div><div class="ath-tag">Hop, step & jump</div></div>
+  </div>
+  <div style="margin-top:3rem">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow">Beyond the Track</div>
+      <h2 class="sec-title" style="font-size:clamp(22px,3vw,34px)">Hobbies & <span>Interests</span></h2>
+    </div>
+    <div class="hobby-row reveal">
+      <span class="hobby"><i class="fa-solid fa-chess-king"></i>Chess</span>
+      <span class="hobby"><i class="fa-solid fa-gamepad"></i>Video Gaming</span>
+      <span class="hobby"><i class="fa-solid fa-pencil"></i>Pencil Sketching</span>
+      <span class="hobby"><i class="fa-solid fa-terminal"></i>Programming</span>
+      <span class="hobby"><i class="fa-solid fa-globe"></i>Web Design</span>
+      <span class="hobby"><i class="fa-solid fa-person-running"></i>Track & Field</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALBUM ═══ -->
+<section id="album">
+  <div class="sec-num">06</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Visual Gallery</div>
+    <h2 class="sec-title">Album & <span>Gallery</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="album-tabs reveal">
+    <button class="alb-tab active" onclick="switchAlbum('artwork',this)">🎨 Artwork</button>
+    <button class="alb-tab" onclick="switchAlbum('athletics',this)">🏅 Athletics</button>
+    <button class="alb-tab" onclick="switchAlbum('personal',this)">📸 Personal</button>
+  </div>
+  <div class="album-grid" id="albumGrid"></div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="sec-num">07</div>
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">Connect</div>
+    <h2 class="sec-title">Get in <span>Touch</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-grid reveal">
+    <a href="https://www.instagram.com/kushal_vrst" target="_blank" class="contact-card">
+      <div class="c-icon"><i class="fa-brands fa-instagram"></i></div>
+      <div><div class="c-lbl">Instagram</div><div class="c-val">@kushal_vrst</div></div>
+    </a>
+    <a href="https://www.facebook.com/i.edutekcollege" target="_blank" class="contact-card">
+      <div class="c-icon" style="color:var(--blue);background:rgba(74,158,255,.09);border-color:rgba(74,158,255,.18)"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div><div class="c-lbl">College</div><div class="c-val">Edutek College</div></div>
+    </a>
+    <a href="https://www.facebook.com/Purwanchal98" target="_blank" class="contact-card">
+      <div class="c-icon" style="color:var(--purple);background:rgba(139,92,246,.09);border-color:rgba(139,92,246,.18)"><i class="fa-solid fa-school"></i></div>
+      <div><div class="c-lbl">School</div><div class="c-val">Purwanchal Academy</div></div>
+    </a>
+    <a href="https://www.facebook.com/muna.karki.kalu" target="_blank" class="contact-card">
+      <div class="c-icon" style="color:#f472b6;background:rgba(244,114,182,.09);border-color:rgba(244,114,182,.18)"><i class="fa-solid fa-heart"></i></div>
+      <div><div class="c-lbl">Mother</div><div class="c-val">Muna Mahara</div></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with passion by <span>Sangam Mahara</span> · Sundarharaincha, Morang, Nepal</p>
+  <p style="margin-top:.35rem;font-size:11.5px">Born January 23, 2007 · Science + CS · Artist · Athlete</p>
+</footer>
+
+<!-- ═══ EDIT HINT ═══ -->
+<div class="edit-hint" id="editHint"><i class="fa-solid fa-pen-to-square"></i>Editor Mode Active — Click any text to edit</div>
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-lock"></i></div>
+    <h2>Editor Access</h2>
+    <p class="modal-sub">Enter your passkey to unlock editor mode and manage your biography, album, and profile photo.</p>
+    <label class="f-lbl">Passkey</label>
+    <input class="f-input" type="password" id="pkInput" placeholder="Enter passkey…" onkeydown="if(event.key==='Enter')tryLogin()">
+    <div class="err-msg" id="errMsg"><i class="fa-solid fa-circle-exclamation"></i> Incorrect passkey. Please try again.</div>
+    <button class="modal-btn" onclick="tryLogin()"><i class="fa-solid fa-unlock"></i>Unlock Editor Mode</button>
+  </div>
+</div>
+
+<!-- ═══ ADMIN PANEL ═══ -->
+<div id="adminPanel">
+  <div class="adm-inner">
+    <div class="adm-header">
+      <div class="adm-title"><i class="fa-solid fa-pen-to-square"></i>Editor &nbsp;<span class="adm-badge">ACTIVE</span></div>
+      <button class="adm-close" onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- PROFILE PIC -->
+    <div class="adm-sec">
+      <div class="adm-sec-title">Profile Picture</div>
+      <label class="upload-zone" for="profileUpload"><i class="fa-solid fa-user-circle"></i>Upload Profile Photo<br><small style="margin-top:4px;display:block;opacity:.6">JPG · PNG · WEBP</small></label>
+      <input type="file" id="profileUpload" accept="image/*" style="display:none" onchange="uploadProfile(event)">
+      <button class="adm-btn red" onclick="removeProfile()" style="margin-top:.6rem"><i class="fa-solid fa-trash"></i>Remove Photo</button>
+    </div>
+
+    <div class="adm-sep"></div>
+
+    <!-- BIO TEXT -->
+    <div class="adm-sec">
+      <div class="adm-sec-title">Biography Content</div>
+      <div class="adm-field"><label class="adm-lbl">Hero Description</label><textarea class="adm-inp" id="eHero" rows="3" oninput="live('heroDesc',this.value)"></textarea></div>
+      <div class="adm-field"><label class="adm-lbl">About Me Paragraph</label><textarea class="adm-inp" id="eAbout" rows="5" oninput="liveHTML('aboutText',this.value)"></textarea></div>
+      <div class="adm-field"><label class="adm-lbl">Leadership Paragraph</label><textarea class="adm-inp" id="eLeader" rows="3" oninput="liveHTML('leadershipText',this.value)"></textarea></div>
+      <div class="adm-field"><label class="adm-lbl">Athletics Description</label><textarea class="adm-inp" id="eAth" rows="3" oninput="live('athleticsDesc',this.value)"></textarea></div>
+      <button class="adm-btn" onclick="saveAll()"><i class="fa-solid fa-floppy-disk"></i>Save All Changes</button>
+    </div>
+
+    <div class="adm-sep"></div>
+
+    <!-- ALBUM -->
+    <div class="adm-sec">
+      <div class="adm-sec-title">Album Manager</div>
+      <div class="adm-field">
+        <label class="adm-lbl">Upload to Category</label>
+        <select class="adm-inp" id="albCat" style="cursor:pointer">
+          <option value="artwork">🎨 Artwork</option>
+          <option value="athletics">🏅 Athletics</option>
+          <option value="personal">📸 Personal</option>
+        </select>
+      </div>
+      <div class="adm-field"><label class="adm-lbl">Caption (optional)</label><input class="adm-inp" id="albCap" placeholder="e.g. Portrait sketch, 2025"></div>
+      <label class="upload-zone" for="albUpload"><i class="fa-solid fa-images"></i>Upload Photos (multiple OK)<br><small style="margin-top:4px;display:block;opacity:.6">JPG · PNG · WEBP</small></label>
+      <input type="file" id="albUpload" accept="image/*" multiple style="display:none" onchange="uploadAlbum(event)">
+    </div>
+
+    <div class="adm-sep"></div>
+
+    <!-- TIMELINE -->
+    <div class="adm-sec">
+      <div class="adm-sec-title">Add Timeline Entry</div>
+      <div class="adm-field"><label class="adm-lbl">Year / Period</label><input class="adm-inp" id="tlY" placeholder="e.g. 2026"></div>
+      <div class="adm-field"><label class="adm-lbl">Title</label><input class="adm-inp" id="tlT" placeholder="e.g. Joined University"></div>
+      <div class="adm-field"><label class="adm-lbl">Subtitle</label><input class="adm-inp" id="tlS" placeholder="e.g. BSc Computer Science"></div>
+      <div class="adm-field"><label class="adm-lbl">Description</label><textarea class="adm-inp" id="tlB" rows="3" placeholder="Describe this milestone…"></textarea></div>
+      <button class="adm-btn" onclick="addTimeline()"><i class="fa-solid fa-plus"></i>Add to Timeline</button>
+    </div>
+
+    <div class="adm-sep"></div>
+
+    <!-- LOGOUT -->
+    <div class="adm-sec">
+      <div class="adm-sec-title">Session</div>
+      <button class="adm-btn red" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Exit Editor Mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLB()"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-cap"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ─── CONFIG ───
+const PASSKEY = 'hunterx54321@#';
+let isAdmin = false;
+let albumData = {artwork:[],athletics:[],personal:[]};
+let curTab = 'artwork';
+
+// ─── BOOT ───
+window.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  renderAlbum('artwork');
+  initProgress();
+  initReveal();
+  initSkills();
+  initNav();
+});
+
+// ─── STORAGE ───
+function saveStorage() {
+  try {
+    localStorage.setItem('kv_bio', JSON.stringify({
+      heroDesc: id('heroDesc').innerText,
+      aboutText: id('aboutText').innerHTML,
+      leadershipText: id('leadershipText').innerHTML,
+      athleticsDesc: id('athleticsDesc').innerText,
+      profileSrc: id('profileImg').src || '',
+      albumData
+    }));
+  } catch(e){}
+}
+
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem('kv_bio');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.heroDesc) id('heroDesc').innerText = d.heroDesc;
+    if (d.aboutText) id('aboutText').innerHTML = d.aboutText;
+    if (d.leadershipText) id('leadershipText').innerHTML = d.leadershipText;
+    if (d.athleticsDesc) id('athleticsDesc').innerText = d.athleticsDesc;
+    if (d.profileSrc && d.profileSrc.length > 20) {
+      id('profileImg').src = d.profileSrc;
+      id('profileImg').style.display = 'block';
+      id('profileInitials').style.display = 'none';
+    }
+    if (d.albumData) albumData = d.albumData;
+  } catch(e){}
+}
+
+function id(x) { return document.getElementById(x); }
+
+// ─── LIVE UPDATE ───
+function live(eid, val) { const el = id(eid); if(el) el.innerText = val; }
+function liveHTML(eid, val) { const el = id(eid); if(el) el.innerHTML = val; }
+
+function fillAdminFields() {
+  const set = (eid, val) => { const el=id(eid); if(el) el.value=val; };
+  set('eHero', id('heroDesc')?.innerText || '');
+  set('eAbout', id('aboutText')?.innerHTML || '');
+  set('eLeader', id('leadershipText')?.innerHTML || '');
+  set('eAth', id('athleticsDesc')?.innerText || '');
+}
+
+function saveAll() {
+  saveStorage();
+  showToast('✓ All changes saved');
+}
+
+// ─── LOGIN ───
+function openLoginModal(e) {
+  if (e) e.preventDefault();
+  if (isAdmin) { toggleAdmin(); return; }
+  id('loginOverlay').classList.add('open');
+  setTimeout(() => id('pkInput').focus(), 100);
+}
+
+function closeLogin() {
+  id('loginOverlay').classList.remove('open');
+  id('pkInput').value = '';
+  id('pkInput').classList.remove('err');
+  id('errMsg').classList.remove('show');
+}
+
+function tryLogin() {
+  const val = id('pkInput').value;
+  if (val === PASSKEY) {
+    isAdmin = true;
+    closeLogin();
+    // update nav button
+    const btn = id('adminNavBtn');
+    btn.innerHTML = '<i class="fa-solid fa-pen-to-square" style="font-size:11px;margin-right:3px"></i>Editor ✓';
+    btn.style.cssText = 'background:rgba(0,212,255,.14)!important;border:1px solid rgba(0,212,255,.28)!important;color:var(--cyan)!important';
+    enableEditing();
+    openAdmin();
+    id('editHint').classList.add('show');
+    showToast('🔓 Editor mode unlocked');
+  } else {
+    const inp = id('pkInput');
+    inp.classList.add('err');
+    id('errMsg').classList.add('show');
+    inp.value = '';
+    setTimeout(() => { inp.classList.remove('err'); id('errMsg').classList.remove('show'); }, 3500);
+  }
+}
+
+function logout() {
+  isAdmin = false;
+  closeAdmin();
+  disableEditing();
+  id('editHint').classList.remove('show');
+  const btn = id('adminNavBtn');
+  btn.innerHTML = '<i class="fa-solid fa-pen-to-square" style="font-size:11px;margin-right:3px"></i>Edit';
+  btn.style.cssText = '';
+  showToast('🔒 Editor mode closed');
+}
+
+// ─── ADMIN PANEL ───
+function openAdmin() { id('adminPanel').classList.add('open'); fillAdminFields(); }
+function closeAdmin() { id('adminPanel').classList.remove('open'); }
+function toggleAdmin() { id('adminPanel').classList.toggle('open'); if(id('adminPanel').classList.contains('open')) fillAdminFields(); }
+
+// ─── CONTENT EDITABLE ───
+const EDITABLE = ['heroDesc','aboutText','leadershipText','athleticsDesc','purwanchalDesc','edutekDesc'];
+function enableEditing() {
+  EDITABLE.forEach(eid => {
+    const el = id(eid);
+    if (!el) return;
+    el.contentEditable = 'true';
+    el.addEventListener('input', () => { saveStorage(); fillAdminFields(); });
+  });
+}
+function disableEditing() {
+  EDITABLE.forEach(eid => { const el=id(eid); if(el) el.contentEditable='false'; });
+}
+
+// ─── PROFILE PHOTO ───
+function uploadProfile(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    id('profileImg').src = ev.target.result;
+    id('profileImg').style.display = 'block';
+    id('profileInitials').style.display = 'none';
+    saveStorage();
+    showToast('✓ Profile photo updated');
+  };
+  r.readAsDataURL(file);
+}
+function removeProfile() {
+  id('profileImg').src = ''; id('profileImg').style.display = 'none';
+  id('profileInitials').style.display = 'block';
+  saveStorage(); showToast('Profile photo removed');
+}
+
+// ─── ALBUM ───
+function switchAlbum(cat, btn) {
+  curTab = cat;
+  document.querySelectorAll('.alb-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAlbum(cat);
+}
+
+function renderAlbum(cat) {
+  const grid = id('albumGrid');
+  const items = albumData[cat] || [];
+  if (!items.length) {
+    grid.innerHTML = `
+      <div class="alb-empty"><i class="fa-regular fa-image"></i><span>No photos yet</span></div>
+      <div class="alb-empty"><i class="fa-solid fa-upload"></i><span>${isAdmin?'Upload via Editor panel':'Coming soon'}</span></div>
+      <div class="alb-empty"><i class="fa-regular fa-clock"></i><span>Stay tuned</span></div>`;
+    return;
+  }
+  grid.innerHTML = items.map((item,i) => `
+    <div class="alb-item" onclick="openLB('${item.src}','${(item.caption||'').replace(/'/g,"\\'")}')">
+      <img src="${item.src}" alt="${item.caption||cat+' photo'}" loading="lazy">
+      <div class="alb-overlay">
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+          <span class="alb-cap">${item.caption||cat.charAt(0).toUpperCase()+cat.slice(1)+' '+(i+1).toString().padStart(2,'0')}</span>
+          ${isAdmin?`<button onclick="event.stopPropagation();delAlbum('${cat}',${i})" style="background:rgba(239,68,68,.75);border:none;border-radius:5px;color:#fff;padding:3px 7px;cursor:pointer;font-size:11px">✕</button>`:''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function uploadAlbum(e) {
+  const cat = id('albCat').value;
+  const cap = id('albCap').value.trim();
+  const files = Array.from(e.target.files); if (!files.length) return;
+  let done = 0;
+  files.forEach(file => {
+    const r = new FileReader();
+    r.onload = ev => {
+      albumData[cat].push({src: ev.target.result, caption: cap});
+      if (++done === files.length) {
+        saveStorage();
+        if (curTab === cat) renderAlbum(cat);
+        showToast(`✓ ${files.length} photo${files.length>1?'s':''} added to ${cat}`);
+        id('albCap').value = '';
+        e.target.value = '';
+      }
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function delAlbum(cat, idx) {
+  albumData[cat].splice(idx, 1);
+  saveStorage(); renderAlbum(cat); showToast('Photo removed');
+}
+
+// ─── TIMELINE ───
+function addTimeline() {
+  const y=id('tlY').value.trim(), t=id('tlT').value.trim(), s=id('tlS').value.trim(), b=id('tlB').value.trim();
+  if (!y||!t) { showToast('⚠ Year and Title required'); return; }
+  const wrap = id('tlWrap');
+  const el = document.createElement('div');
+  el.className = 'tl-item visible';
+  el.innerHTML = `
+    <div class="tl-dot p"></div>
+    <div class="tl-year">${y}</div>
+    <div class="tl-title">${t}</div>
+    ${s?`<div class="tl-sub">${s}</div>`:''}
+    ${b?`<div class="tl-body">${b}</div>`:''}`;
+  wrap.appendChild(el);
+  ['tlY','tlT','tlS','tlB'].forEach(eid => id(eid).value='');
+  showToast('✓ Timeline entry added');
+}
+
+// ─── LIGHTBOX ───
+function openLB(src, cap) {
+  id('lb-img').src = src;
+  id('lb-cap').textContent = cap;
+  id('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB() {
+  id('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+id('lightbox').addEventListener('click', e => { if(e.target===id('lightbox')) closeLB(); });
+
+// ─── TOAST ───
+let toastT;
+function showToast(msg) {
+  const t = id('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── SCROLL PROGRESS ───
+function initProgress() {
+  window.addEventListener('scroll',()=>{
+    const d=document.documentElement;
+    id('progress-bar').style.transform=`scaleX(${window.scrollY/(d.scrollHeight-d.clientHeight)})`;
+  },{passive:true});
+}
+
+// ─── REVEAL ───
+function initReveal() {
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.tl-item').forEach(el=>obs.observe(el));
+}
+
+// ─── SKILL BARS ───
+function initSkills() {
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.style.width=(e.target.dataset.w||0)+'%'; obs.unobserve(e.target); }
+    });
+  },{threshold:.3});
+  document.querySelectorAll('.sk-fill').forEach(b=>obs.observe(b));
+}
+
+// ─── NAV HIGHLIGHT ───
+function initNav() {
+  const secs=document.querySelectorAll('section[id]');
+  const links=document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-90) cur=s.id; });
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  },{passive:true});
+}
+
+// ─── MOBILE NAV ───
+function toggleMob() { id('navLinks').classList.toggle('mob'); }
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>id('navLinks').classList.remove('mob')));
+
+// ─── KEYBOARD ───
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeLogin(); closeLB(); if(isAdmin) closeAdmin(); }
+});
+</script>
+</body>
+</html>
